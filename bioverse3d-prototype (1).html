@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIOVERSE 3D — Human Biology Lab</title>
+<style>
+:root{--bg:#070b13;--panel:#101a29;--line:#20344b;--cyan:#56e6ff;--muted:#91a9bf;--white:#eaf6ff;--gold:#ffc56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#12233a 0,#070b13 58%);color:var(--white);font:14px Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #20344b;background:#07101bdc;position:relative;z-index:2}
+.brand{font-weight:900;letter-spacing:2px;font-size:18px}.brand span{color:var(--cyan)}.sub{font-size:10px;color:#8ba7bd;letter-spacing:2px;margin-top:3px}
+.status{color:#74f0bd;font-size:11px;letter-spacing:1px}.layout{display:grid;grid-template-columns:230px minmax(300px,1fr) 290px;gap:12px;padding:12px;height:calc(100vh - 68px);min-height:620px}
+.panel{background:linear-gradient(160deg,#111e2eeb,#0a1320f2);border:1px solid var(--line);border-radius:15px;overflow:auto;box-shadow:0 14px 40px #0005}
+.side{padding:15px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#6e9ab6;font-weight:800;margin:5px 0 12px}
+.system{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#b9ccdc;padding:10px;border-radius:9px;margin:2px 0;cursor:pointer;display:flex;align-items:center;gap:10px}.system:hover,.system.active{background:#153047;border-color:#2d617b;color:#fff}.dot{width:8px;height:8px;border-radius:50%;background:var(--c,#58dfff);box-shadow:0 0 10px var(--c,#58dfff)}
+.stage{position:relative;overflow:hidden;border:1px solid #1e3b52;border-radius:15px;background:radial-gradient(ellipse at 50% 45%,#19324a 0,#0b1523 48%,#070c15 100%);min-height:0}
+#scene{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;pointer-events:none;color:#7edcf4;font-size:10px;letter-spacing:1.4px}.hud.top{top:17px;left:18px}.hud.bottom{bottom:14px;left:18px;color:#648ba6}.cross{position:absolute;left:50%;top:50%;width:25px;height:25px;transform:translate(-50%,-50%);border:1px solid #55dfff50;border-radius:50%;pointer-events:none}.cross:after,.cross:before{content:"";position:absolute;background:#55dfff88}.cross:after{width:35px;height:1px;left:-6px;top:11px}.cross:before{height:35px;width:1px;top:-6px;left:11px}
+.tools{position:absolute;bottom:16px;right:16px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.tool{border:1px solid #31536b;background:#0a1827dd;color:#bcefff;border-radius:9px;padding:9px 11px;cursor:pointer}.tool:hover{border-color:var(--cyan);color:#fff}
+.right{padding:17px}.tag{display:inline-block;color:#6fe6ff;background:#103044;border:1px solid #24546b;border-radius:5px;padding:4px 7px;font-size:9px;letter-spacing:1px}.organ{font-size:25px;font-weight:800;margin:12px 0 3px}.muted{color:var(--muted);line-height:1.55}.rule{height:1px;background:#20374b;margin:16px 0}.info-title{font-size:10px;color:#76a7c4;letter-spacing:1.4px;font-weight:800;margin:13px 0 6px}.fact{line-height:1.55;color:#c9dce9}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:10px;color:#a9d9eb;border:1px solid #294c64;padding:5px 7px;border-radius:6px}
+.action{width:100%;border:1px solid #2b6178;background:#102c40;color:#dff9ff;padding:10px;border-radius:8px;text-align:left;margin:4px 0;cursor:pointer}.action:hover{background:#17435a}.small{font-size:11px;color:#7797ad}.zoomrow{display:flex;gap:6px;margin-top:8px}.zoomrow button{flex:1}
+#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:#0d2839;border:1px solid #34738d;padding:8px 13px;border-radius:20px;color:#c9f6ff;opacity:0;transition:.25s;pointer-events:none}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(260px,1fr);grid-template-rows:minmax(440px,1fr) auto;height:auto;min-height:calc(100vh - 68px)}.right{grid-column:1/-1}.stage{min-height:520px}}
+@media(max-width:600px){header{padding:0 13px}.layout{display:flex;flex-direction:column;padding:8px}.side{max-height:190px}.stage{height:55vh;min-height:390px}.right{min-height:280px}.side .system{display:inline-flex;width:auto;margin-right:3px}.side{white-space:nowrap}.side .eyebrow{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BIO<span>VERSE</span> 3D</div><div class="sub">INTERACTIVE HUMAN BIOLOGY LAB</div></div><div class="status">● SYSTEM ONLINE &nbsp; / &nbsp; LEARNING MODE</div></header>
+<div class="layout">
+<aside class="panel side"><div class="eyebrow">ANATOMY SYSTEMS</div>
+<button class="system active" data-system="all"><i class="dot"></i>Whole body</button>
+<button class="system" data-system="skeletal" style="--c:#d9e6ef"><i class="dot"></i>Skeletal system</button>
+<button class="system" data-system="muscular" style="--c:#e47772"><i class="dot"></i>Muscular system</button>
+<button class="system" data-system="circulatory" style="--c:#ff5b65"><i class="dot"></i>Circulatory system</button>
+<button class="system" data-system="respiratory" style="--c:#7ac9ff"><i class="dot"></i>Respiratory system</button>
+<button class="system" data-system="digestive" style="--c:#e8b45c"><i class="dot"></i>Digestive system</button>
+<button class="system" data-system="nervous" style="--c:#f0d77a"><i class="dot"></i>Nervous system</button>
+<button class="system" data-system="urinary" style="--c:#a8a0ff"><i class="dot"></i>Urinary system</button>
+<div class="rule"></div><div class="eyebrow">VIEW CONTROLS</div>
+<button class="action" id="layers">◉ Toggle anatomy layers</button><button class="action" id="reset">↻ Reset camera</button><div class="small">Drag to rotate · Scroll/pinch to zoom · Tap a highlighted structure to inspect</div>
+</aside>
+<main class="stage"><canvas id="scene"></canvas><div class="hud top">HOLOGRAPHIC SPECIMEN // HUMAN-01<br>INTERACTIVE 3D VIEW</div><div class="cross"></div><div class="hud bottom">BIOVERSE LAB • PROTOTYPE MODEL<br>SELECT A STRUCTURE TO BEGIN</div><div id="toast">Structure selected</div><div class="tools"><button class="tool" id="zoomIn">＋ Zoom</button><button class="tool" id="zoomOut">－ Zoom</button><button class="tool" id="rotate">⟳ Auto rotate</button></div></main>
+<aside class="panel right"><span class="tag" id="category">OVERVIEW</span><div class="organ" id="name">Human body</div><div class="muted" id="subtitle">A guided tour of the systems that keep you alive.</div><div class="rule"></div><div class="info-title">WHAT IT DOES</div><div class="fact" id="function">Choose a body system on the left, then select an organ in the 3D model to learn how it works.</div><div class="info-title">KEY STRUCTURES</div><div class="chips" id="parts"><span class="chip">Brain</span><span class="chip">Heart</span><span class="chip">Lungs</span><span class="chip">Liver</span><span class="chip">Kidneys</span></div><div class="info-title">QUICK LEARNING</div><button class="action" id="learn">✦ Explain this in simple language</button><button class="action" id="quiz">◎ Quick knowledge check</button><div id="extra" class="muted" style="margin-top:9px"></div><div class="rule"></div><div class="small">Educational prototype • Not for diagnosis or clinical decision-making</div></aside>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const canvas=document.querySelector('#scene'), scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x091321,12,26);
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,1.8,9.6);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,1.25,0);controls.minDistance=3.2;controls.maxDistance=15;controls.autoRotateSpeed=.65;
+scene.add(new THREE.HemisphereLight(0x9edfff,0x182033,2));const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(4,7,6);scene.add(key);const rim=new THREE.PointLight(0x27cfff,30,12);rim.position.set(-3,3,2);scene.add(rim);
+const grid=new THREE.GridHelper(12,24,0x1a5570,0x163047);grid.position.y=-.05;scene.add(grid);
+const body=new THREE.Group();scene.add(body);const pickables=[],groups={};let selected=null,layerMode=true;
+const mats={skin:new THREE.MeshStandardMaterial({color:0x9aafbd,metalness:.28,roughness:.45,transparent:true,opacity:.30}),bone:new THREE.MeshStandardMaterial({color:0xd9e7e8,metalness:.25,roughness:.38}),muscle:new THREE.MeshStandardMaterial({color:0xa94f55,metalness:.1,roughness:.55}),red:new THREE.MeshStandardMaterial({color:0xe34b59,emissive:0x3a0710}),blue:new THREE.MeshStandardMaterial({color:0x398bc2,emissive:0x071b36}),lung:new THREE.MeshStandardMaterial({color:0x8bbed0,transparent:true,opacity:.86}),organ:new THREE.MeshStandardMaterial({color:0xb86a45}),brain:new THREE.MeshStandardMaterial({color:0xd5a6a1}),kidney:new THREE.MeshStandardMaterial({color:0x98505b}),nerve:new THREE.MeshStandardMaterial({color:0xe7cf75,emissive:0x332600})};
+function addMesh(name,system,geo,mat,pos,scale=[1,1,1]){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.scale.set(...scale);m.userData={name,system};body.add(m);pickables.push(m);(groups[system]??=[]).push(m);return m}
+function ell(name,sys,pos,scale,mat){return addMesh(name,sys,new THREE.SphereGeometry(1,32,24),mat,pos,scale)}
+// translucent body silhouette
+ell('Body surface','all',[0,1.42,0],[.72,1.65,.37],mats.skin);
+ell('Head','all',[0,3.43,0],[.39,.48,.36],mats.skin);
+ell('Neck','all',[0,2.91,0],[.19,.25,.19],mats.skin);
+for(const s of [-1,1]){ell('Shoulder','muscular',[s*.76,2.55,0],[.27,.27,.28],mats.muscle);ell('Upper arm','muscular',[s*.91,2.12,0],[.19,.52,.2],mats.muscle);ell('Forearm','muscular',[s*1.02,1.52,0],[.15,.48,.16],mats.muscle);ell('Hand','muscular',[s*1.04,1.03,0],[.16,.2,.1],mats.muscle);ell('Thigh','muscular',[s*.32,.42,0],[.24,.67,.27],mats.muscle);ell('Lower leg','muscular',[s*.34,-.35,0],[.17,.65,.19],mats.muscle);ell('Foot','muscular',[s*.34,-.88,.12],[.2,.13,.35],mats.muscle);
+ell('Humerus','skeletal',[s*.85,2.12,.12],[.095,.52,.09],mats.bone);ell('Femur','skeletal',[s*.32,.4,.16],[.12,.62,.12],mats.bone);ell('Tibia','skeletal',[s*.34,-.35,.13],[.09,.57,.09],mats.bone)}
+ell('Rib cage','skeletal',[0,2.12,0],[.55,.62,.31],mats.bone);
+for(let i=0;i<7;i++){const y=2.48-i*.12;const curve=new THREE.Mesh(new THREE.TorusGeometry(.39-i*.018,.025,8,40,Math.PI),mats.bone);curve.rotation.z=Math.PI;curve.position.set(0,y,.03);body.add(curve);groups.skeletal??=[];groups.skeletal.push(curve)}
+ell('Spine','skeletal',[0,1.62,-.18],[.1,.9,.1],mats.bone);
+ell('Pelvis','skeletal',[0,.85,0],[.48,.24,.28],mats.bone);
+ell('Brain','nervous',[0,3.48,.03],[.28,.29,.25],mats.brain);
+ell('Spinal cord','nervous',[0,2.55,-.22],[.055,.8,.06],mats.nerve);
+ell('Heart','circulatory',[0,2.12,.34],[.22,.29,.17],mats.red);
+ell('Aorta','circulatory',[.05,2.48,.24],[.08,.42,.08],mats.red);
+ell('Lungs','respiratory',[-.29,2.12,.23],[.23,.43,.16],mats.lung);ell('Lungs','respiratory',[.29,2.12,.23],[.23,.43,.16],mats.lung);
+ell('Liver','digestive',[.32,1.45,.26],[.3,.18,.18],mats.organ);
+ell('Stomach','digestive',[-.23,1.52,.28],[.2,.27,.15],mats.organ);
+ell('Intestines','digestive',[0,1.12,.25],[.31,.22,.14],mats.organ);
+ell('Kidney','urinary',[-.36,1.38,-.05],[.14,.23,.12],mats.kidney);ell('Kidney','urinary',[.36,1.38,-.05],[.14,.23,.12],mats.kidney);
+const info={
+'Heart':['CARDIOVASCULAR SYSTEM','A muscular pump that moves blood through the lungs and the rest of the body.','Atrium • Ventricle • Valves • Aorta','Your heart has four chambers. Valves keep blood moving in the correct direction.'],
+'Brain':['NERVOUS SYSTEM','The control centre that processes information and coordinates movement, memory, emotions and vital functions.','Cerebrum • Cerebellum • Brainstem','Billions of nerve cells communicate using electrical and chemical signals.'],
+'Lungs':['RESPIRATORY SYSTEM','Bring oxygen into the blood and remove carbon dioxide when you breathe out.','Bronchi • Bronchioles • Alveoli','Tiny air sacs called alveoli are where gases move between air and blood.'],
+'Liver':['DIGESTIVE SYSTEM','Processes nutrients, makes bile, stores energy and helps remove harmful substances from blood.','Lobes • Bile ducts • Hepatic vessels','The liver performs hundreds of important chemical tasks.'],
+'Stomach':['DIGESTIVE SYSTEM','Churns food and mixes it with acid and enzymes to begin protein digestion.','Cardia • Fundus • Body • Pylorus','Muscular walls mix food into a thick liquid called chyme.'],
+'Intestines':['DIGESTIVE SYSTEM','The small intestine absorbs most nutrients; the large intestine absorbs water and forms stool.','Duodenum • Jejunum • Ileum • Colon','Finger-like villi increase the small intestine’s surface area for absorption.'],
+'Kidney':['URINARY SYSTEM','Filters blood, balances water and salts, and produces urine.','Nephrons • Renal cortex • Renal pelvis','Each kidney contains many nephrons, tiny filtering units.'],
+'Rib cage':['SKELETAL SYSTEM','Protects the heart and lungs and helps the chest expand during breathing.','Ribs • Sternum • Costal cartilage','The rib cage moves as breathing muscles contract and relax.'],
+'Spine':['SKELETAL SYSTEM','Supports the body, protects the spinal cord and allows flexible movement.','Vertebrae • Discs • Spinal canal','Intervertebral discs cushion the bones of the spine.'],
+'Femur':['SKELETAL SYSTEM','The thigh bone; it supports body weight and helps with walking and running.','Head • Shaft • Condyles','The femur is the longest and one of the strongest bones in the body.'],
+'Body surface':['INTEGUMENTARY SYSTEM','The skin forms a protective barrier, helps regulate temperature and contains sensory receptors.','Epidermis • Dermis • Hypodermis','Skin helps prevent water loss and detects touch, heat, cold and pain.']
+};
+function show(name,system){selected=name;const d=info[name]||[system.toUpperCase()+' SYSTEM','This structure contributes to the coordinated function of the human body.','Cells • Tissues • Organs','Explore how this structure works together with other parts of its system.'];document.querySelector('#name').textContent=name;document.querySelector('#category').textContent=d[0];document.querySelector('#subtitle').textContent='Selected structure · Interactive anatomy';document.querySelector('#function').textContent=d[1];document.querySelector('#parts').innerHTML=d[2].split(' • ').map(x=>`<span class="chip">${x}</span>`).join('');document.querySelector('#extra').textContent='';pickables.forEach(m=>{if(m.userData.name===name)m.material.emissive?.setHex(0x1c8299)});const target=pickables.find(m=>m.userData.name===name);if(target){controls.target.copy(target.position);camera.position.set(target.position.x+1.5,target.position.y+.8,target.position.z+4.4)}}
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();canvas.addEventListener('pointerup',e=>{const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(pickables,false)[0];if(hit){show(hit.object.userData.name,hit.object.userData.system);const t=document.querySelector('#toast');t.textContent='Selected: '+hit.object.userData.name;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1300)}});
+document.querySelectorAll('.system').forEach(b=>b.onclick=()=>{document.querySelectorAll('.system').forEach(x=>x.classList.remove('active'));b.classList.add('active');const s=b.dataset.system;pickables.forEach(m=>{m.visible=s==='all'||m.userData.system===s||m.userData.system==='all'});document.querySelector('#name').textContent=b.textContent.trim();document.querySelector('#category').textContent='ANATOMY SYSTEM';document.querySelector('#subtitle').textContent='Explore structures in this system';document.querySelector('#function').textContent=s==='all'?'Explore the major systems of the human body. Select a structure in the model.':`The ${b.textContent.trim().toLowerCase()} works with other body systems to maintain life. Select a visible structure to learn more.`;document.querySelector('#parts').innerHTML='<span class="chip">Select a structure in the model</span>';document.querySelector('#extra').textContent=''});
+document.querySelector('#layers').onclick=()=>{layerMode=!layerMode;body.children.forEach(m=>{if(m.material===mats.skin)m.visible=layerMode});};
+document.querySelector('#reset').onclick=()=>{camera.position.set(0,1.8,9.6);controls.target.set(0,1.25,0);controls.update()};
+document.querySelector('#zoomIn').onclick=()=>{camera.position.multiplyScalar(.86)};document.querySelector('#zoomOut').onclick=()=>{camera.position.multiplyScalar(1.16)};
+document.querySelector('#rotate').onclick=()=>{controls.autoRotate=!controls.autoRotate;document.querySelector('#rotate').textContent=controls.autoRotate?'⏸ Stop rotation':'⟳ Auto rotate'};
+document.querySelector('#learn').onclick=()=>{const d=info[selected]||null;document.querySelector('#extra').textContent=d?d[3]:'Choose an organ or structure first. The human body is made of systems that work together to maintain a stable internal environment.'};
+document.querySelector('#quiz').onclick=()=>{const q=selected==='Heart'?'Which chambers pump blood out of the heart?':selected==='Lungs'?'Where does oxygen enter the blood?':'What is one key function of the selected structure?';document.querySelector('#extra').innerHTML=`<b style="color:#d8f7ff">${q}</b><br><button class="action" id="answer">Reveal answer</button>`;document.querySelector('#answer').onclick=()=>document.querySelector('#extra').textContent=selected==='Heart'?'The right and left ventricles pump blood out of the heart.':selected==='Lungs'?'Oxygen enters the blood across the alveoli.':'Review the function above, then explain it in your own words.'};
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(canvas);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
